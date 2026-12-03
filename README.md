@@ -71,6 +71,10 @@ Scenes, groups, locks, HVAC, meters, dimming, and RGB controls are not supported
 | No channels listed | Confirm that the client has registered and the Access ID includes the device’s location. Check the `custom_components.supla_access_id.client` logger. |
 | Gate state is unknown | Check that the primary contact is configured, online, and visible to the Access ID when a partial-opening contact is also configured. |
 
+## Releases
+
+Successful validation of a push to `main` automatically publishes a GitHub Release. The first release is `2026.12.1`; subsequent releases increment the last number. Each release tag contains its matching integration manifest. The release workflow does not push version-only commits to `main`.
+
 ## Development
 
 ```sh

@@ -24,3 +24,51 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: home-assistant/actions/hassfest@master
+
+  release:
+    name: Publish integration release
+    needs: [hacs, hassfest]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: supla-access-id-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Tag and publish the validated snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main --tags
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]]; then
+            echo 'A newer push superseded this release.'
+            exit 0
+          fi
+
+          manifest=custom_components/supla_access_id/manifest.json
+          base=$(jq -er '.version | select(test("^[0-9]{4}\\.[0-9]{1,2}\\.[0-9]+$"))' "$manifest")
+          latest=$(git tag --list 'v*' --sort=-version:refname | awk '/^v[0-9]{4}\.[0-9]{1,2}\.[0-9]+$/ && !found { print; found=1 }')
+          if [[ -n "$latest" && "$(git rev-parse "$latest^")" == "$(git rev-parse HEAD)" ]]; then
+            tag=$latest
+          else
+            version=$base
+            if [[ -n "$latest" && "$(printf '%s\n' "$base" "${latest#v}" | sort -V | tail -n 1)" == "${latest#v}" ]]; then
+              version="${latest%.*}.$((10#${latest##*.} + 1))"
+              version=${version#v}
+            fi
+            tag="v$version"
+            jq --arg version "$version" '.version = $version' "$manifest" > "$manifest.tmp"
+            mv "$manifest.tmp" "$manifest"
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit --only --allow-empty -m "Release $tag" -- "$manifest"
+            git push origin "HEAD:refs/tags/$tag"
+          fi
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --verify-tag --title "$tag" --generate-notes
+          fi
