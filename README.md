@@ -83,3 +83,7 @@ uv run --python 3.13 --with pytest-homeassistant-custom-component==0.13.315 \
 ```
 
 Tests use a local TLS server; they do not contact SUPLA Cloud or operate devices. The wire format is defined in [SUPLA Core’s `proto.h`](https://github.com/SUPLA/supla-core/blob/18abf34ca321b3bdad247dc5a92500791fc07ef5/supla-common/proto.h).
+
+## License
+
+This project is distributed under the [GNU General Public License, version 2 or later](LICENSE). The SRPC implementation is based on the protocol definitions from [SUPLA Core](https://github.com/SUPLA/supla-core), which are provided under GPL-2.0-or-later by AC SOFTWARE SP. Z O.O.

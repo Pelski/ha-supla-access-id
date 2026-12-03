@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# SRPC wire definitions are based on SUPLA Core, © AC SOFTWARE SP. Z O.O.
+
 """SUPLA SRPC v21 wire format (supla-core/supla-common/{proto.h,srpc.c})."""
 
 from __future__ import annotations
