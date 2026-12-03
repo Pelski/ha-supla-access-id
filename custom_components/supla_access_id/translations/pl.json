@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Udostępniony dostęp SUPLA",
+        "description": "Podaj dane otrzymane od właściciela. Home Assistant zapisze tożsamość klienta i spróbuje się połączyć po zapisaniu formularza. W SUPLA Cloud musi być chwilowo włączona rejestracja klientów.",
+        "data": {
+          "host": "Serwer SUPLA (np. svrX.supla.org)",
+          "port": "Port TLS",
+          "access_id": "Identyfikator dostępu",
+          "password": "Hasło identyfikatora"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Zaktualizuj hasło SUPLA",
+        "data": {"password": "Hasło identyfikatora"}
+      },
+      "reconfigure": {
+        "title": "Zmień hasło SUPLA",
+        "data": {"password": "Hasło identyfikatora"}
+      }
+    },
+    "error": {
+      "invalid_host": "Podaj adres serwera bez protokołu, ścieżki i portu.",
+      "invalid_password": "Hasło nie może być puste ani przekraczać 32 bajtów."
+    },
+    "abort": {
+      "already_configured": "Ten identyfikator jest już dodany na tym serwerze.",
+      "reauth_successful": "Zapisano hasło. Home Assistant połączy się ponownie.",
+      "reconfigure_successful": "Zapisano hasło. Home Assistant połączy się ponownie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kanały SUPLA w Home Assistant",
+        "description": "Zaznacz kanały, które mają zostać dodane do Home Assistanta. Niezaznaczone kanały nie udostępniają sterowania.",
+        "data": {"channels": "Kanały"}
+      }
+    },
+    "abort": {
+      "no_channels": "Nie odebrano jeszcze obsługiwanych kanałów. Sprawdź uprawnienia identyfikatora i rejestrację nowych klientów w SUPLA Cloud, a następnie spróbuj ponownie."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shared SUPLA access",
+        "description": "Enter the credentials the owner gave you. Home Assistant saves its client identity and connects after you submit. Client registration must be temporarily enabled in SUPLA Cloud.",
+        "data": {
+          "host": "SUPLA server (e.g. svrX.supla.org)",
+          "port": "TLS port",
+          "access_id": "Access ID",
+          "password": "Access ID password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the SUPLA password",
+        "data": {"password": "Access ID password"}
+      },
+      "reconfigure": {
+        "title": "Change the SUPLA password",
+        "data": {"password": "Access ID password"}
+      }
+    },
+    "error": {
+      "invalid_host": "Enter the server address without a scheme, path or port.",
+      "invalid_password": "The password must contain 1–32 bytes."
+    },
+    "abort": {
+      "already_configured": "This Access ID is already configured on this server.",
+      "reauth_successful": "Password saved. Home Assistant will reconnect.",
+      "reconfigure_successful": "Password saved. Home Assistant will reconnect."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SUPLA channels in Home Assistant",
+        "description": "Select the channels to add to Home Assistant. Unselected channels cannot be controlled here.",
+        "data": {"channels": "Channels"}
+      }
+    },
+    "abort": {
+      "no_channels": "No supported channels have arrived yet. Check the Access ID permissions and new client registration in SUPLA Cloud, then try again."
+    }
+  }
+}

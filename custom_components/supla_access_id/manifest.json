@@ -1,0 +1,11 @@
+{
+  "domain": "supla_access_id",
+  "name": "SUPLA Access ID",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/SUPLA/supla-core",
+  "iot_class": "cloud_push",
+  "integration_type": "hub",
+  "requirements": [],
+  "version": "0.1.0"
+}
