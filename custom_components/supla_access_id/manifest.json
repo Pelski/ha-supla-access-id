@@ -1,8 +1,12 @@
 {
   "domain": "supla_access_id",
   "name": "SUPLA Access ID",
-  "categories": ["hubs_protocols"],
-  "codeowners": ["@Pelski"],
+  "categories": [
+    "hubs_protocols"
+  ],
+  "codeowners": [
+    "@Pelski"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/Pelski/ha-supla-access-id#readme",
   "integration_type": "hub",
