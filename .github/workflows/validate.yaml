@@ -52,16 +52,15 @@ jobs:
 
           manifest=custom_components/supla_access_id/manifest.json
           base=$(jq -er '.version | select(test("^[0-9]{4}\\.[0-9]{1,2}\\.[0-9]+$"))' "$manifest")
-          latest=$(git tag --list 'v*' --sort=-version:refname | awk '/^v[0-9]{4}\.[0-9]{1,2}\.[0-9]+$/ && !found { print; found=1 }')
+          latest=$(git tag --list --sort=-version:refname | awk '/^[0-9]{4}\.[0-9]{1,2}\.[0-9]+$/ && !found { print; found=1 }')
           if [[ -n "$latest" && "$(git rev-parse "$latest^")" == "$(git rev-parse HEAD)" ]]; then
             tag=$latest
           else
             version=$base
-            if [[ -n "$latest" && "$(printf '%s\n' "$base" "${latest#v}" | sort -V | tail -n 1)" == "${latest#v}" ]]; then
+            if [[ -n "$latest" && "$(printf '%s\n' "$base" "$latest" | sort -V | tail -n 1)" == "$latest" ]]; then
               version="${latest%.*}.$((10#${latest##*.} + 1))"
-              version=${version#v}
             fi
-            tag="v$version"
+            tag=$version
             jq --arg version "$version" '.version = $version' "$manifest" > "$manifest.tmp"
             mv "$manifest.tmp" "$manifest"
             git -c user.name='github-actions[bot]' \
