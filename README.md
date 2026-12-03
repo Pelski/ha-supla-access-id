@@ -1,17 +1,41 @@
-# SUPLA Access ID dla Home Assistant
+# SUPLA Access ID
 
-Natywna integracja dla kanałów udostępnionych przez **serwer SUPLA, identyfikator dostępu i jego hasło**. Nie wymaga konta właściciela, tokenu REST, MQTT ani osobnego kontenera. Łączy się bezpośrednio z serwerem SUPLA po TLS i dostaje aktualizacje stanu bez pollingu.
+Dodaj do Home Assistanta urządzenia udostępnione Ci w SUPLI. Wystarczą **adres serwera, identyfikator dostępu i jego hasło** — nie potrzebujesz konta właściciela, tokenu REST ani MQTT. Integracja odbiera stan bezpośrednio z serwera SUPLA przez TLS.
 
-## Instalacja i parowanie
+[Instalacja](#instalacja) · [Konfiguracja](#konfiguracja) · [Obsługiwane kanały](#obsługiwane-kanały) · [Rozwiązywanie problemów](#rozwiązywanie-problemów)
 
-1. Skopiuj `custom_components/supla_access_id` do katalogu konfiguracji Home Assistanta, np. `/config/custom_components/supla_access_id`. Nie kopiuj całego repozytorium. Zrestartuj HA. Po opublikowaniu repozytorium na GitHubie można je też dodać w HACS jako własne repozytorium typu **Integration**.
-2. W HA: **Ustawienia → Urządzenia i usługi → Dodaj integrację → SUPLA Access ID**. Podaj nazwę hosta bez `https://`, identyfikator i hasło. Domyślny port TLS: `2016`.
-3. Właściciel w SUPLA Cloud powinien chwilowo włączyć **rejestrację nowych klientów / aplikacji**, nie rejestrację urządzeń I/O. Integrację można dodać wcześniej; spróbuje ponownie automatycznie, nie generując nowego klienta przy każdej próbie. W SUPLA Cloud klient zgłosi się jako `Home Assistant (Access ID)`.
-4. Gdy klient się zarejestruje, wybierz **Konfiguruj** przy integracji i zaznacz kanały, które mają zostać dodane do HA. Dopóki ich nie wybierzesz, integracja nie udostępnia sterowania. Jeśli lista jest pusta, sprawdź stan rejestracji, dostęp do lokalizacji i odmowy w dzienniku HA (`custom_components.supla_access_id.client`). Odmowa SUPLA `17` oznacza zamknięte okno rejestracji klientów.
+## Instalacja
 
-Hasło, wybór kanałów i GUID klienta są zapisane w konfiguracji HA. W kontenerze zachowaj wolumen `/config` i jego kopie zapasowe. Restart lub aktualizacja z tym samym `/config` nie wymaga ponownego parowania, o ile dostęp nie został cofnięty. Zmiana hasła w menu **Ponownie skonfiguruj** również zachowuje GUID. Usunięcie wpisu integracji i dodanie go od nowa tworzy nowego klienta. Nie uruchamiaj dwóch instancji HA z kopią tego samego wpisu jednocześnie. Nie publikuj plików `.storage` ani hasła.
+### Home Assistant 2026.11 i nowszy — Marketplace
 
-Możesz dodać kilka wpisów **SUPLA Access ID**, również dla tego samego serwera. Każdy identyfikator ma własny GUID i wybór kanałów. HA odrzuci ponowne dodanie tej samej kombinacji serwera, portu i identyfikatora; przy zmianie hasła użyj **Ponownie skonfiguruj**. Jeżeli dwa identyfikatory widzą to samo urządzenie, wybierz ten kanał tylko w jednym wpisie, żeby nie tworzyć dwóch encji do sterowania nim.
+**Marketplace** jest wbudowany w Home Assistanta i zastępuje HACS. Nie instaluj osobno HACS.
+
+1. Jako administrator otwórz **Ustawienia → Marketplace** i zaakceptuj ostrzeżenie o dodatkach społeczności.
+2. W prawym górnym rogu wybierz **Dodaj z linku** (*Add from link*). Wklej adres tego repozytorium po opublikowaniu go jako **publiczne repozytorium na GitHubie**. Jeśli HA poprosi, połącz konto GitHub.
+3. Wybierz **Dodaj**. Jeżeli Marketplace poprosi o typ, wybierz **Integracja** (*Integration*).
+4. Otwórz **SUPLA Access ID** na liście i wybierz **Zainstaluj**. Uruchom ponownie HA, jeśli zostaniesz o to poproszony.
+
+[Dokumentacja Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
+
+### Home Assistant 2026.2–2026.10 — HACS
+
+W zainstalowanym HACS wybierz **⋮ → Własne repozytoria** (*Custom repositories*), podaj adres publicznego repozytorium na GitHubie i wybierz typ **Integracja**. Pobierz **SUPLA Access ID** i zrestartuj Home Assistanta. Zobacz [instrukcję HACS](https://www.hacs.xyz/docs/faq/custom_repositories/).
+
+### Instalacja ręczna
+
+Jeśli repozytorium jest prywatne lub nie zostało jeszcze opublikowane, skopiuj katalog [`custom_components/supla_access_id`](custom_components/supla_access_id) do katalogu konfiguracji HA tak, aby powstał `/config/custom_components/supla_access_id/manifest.json`. Zrestartuj Home Assistanta.
+
+## Konfiguracja
+
+1. W HA przejdź do **Ustawienia → Urządzenia i usługi → Dodaj integrację → SUPLA Access ID**. Podaj nazwę hosta bez `https://`, identyfikator i hasło. Domyślny port TLS to `2016`.
+2. Poproś właściciela o chwilowe włączenie w SUPLA Cloud **rejestracji nowych klientów / aplikacji**, nie urządzeń I/O. Możesz dodać integrację wcześniej — będzie ponawiać połączenie z tym samym GUID-em. Klient pojawi się w SUPLA jako `Home Assistant (Access ID)`.
+3. Przy wpisie **SUPLA Access ID** wybierz **Konfiguruj** i zaznacz kanały do udostępnienia w HA. Przed wyborem integracja nie udostępnia sterowania. Po rejestracji właściciel może zamknąć okno rejestracji.
+
+### Wiele dostępów i kopie zapasowe
+
+Każdy wpis ma własny GUID i wybór kanałów. Możesz dodać wiele Access ID na jednym serwerze, ale nie ten sam identyfikator na tym samym hoście i porcie. Jeśli dwa dostępy widzą tę samą bramę, wybierz ją tylko w jednym wpisie.
+
+Restart z zachowanym katalogiem `/config` nie wymaga ponownego parowania. Zmiana hasła przez **Ponownie skonfiguruj** zachowuje GUID; usunięcie wpisu i dodanie go od nowa tworzy nowego klienta. Zrób kopię konfiguracji, ale nie publikuj plików `.storage` ani hasła. Nie uruchamiaj dwóch instancji HA z kopią tego samego wpisu jednocześnie.
 
 ## Obsługiwane kanały
 
@@ -25,6 +49,14 @@ Możesz dodać kilka wpisów **SUPLA Access ID**, również dla tego samego serw
 | Termometry i higrometry | `sensor` | Temperatura i wilgotność; urządzenie kombinowane daje dwie encje. |
 
 Nieznane funkcje są pomijane. Integracja nie udostępnia scen, grup, zamków, HVAC, liczników ani regulacji RGB/ściemniania. Wybór encji w HA nie nadaje dodatkowych uprawnień w SUPLA. Dla bramy, gdy główny i częściowy kontaktron są powiązane jednocześnie, główny musi być widoczny jako kanał dla Access ID, żeby dało się rozróżnić ich dostępność. Nie musisz dodawać go jako osobnej encji w HA.
+
+## Rozwiązywanie problemów
+
+| Objaw | Co sprawdzić |
+| --- | --- |
+| SUPLA odmawia rejestracji (`17`) | Czy właściciel włączył rejestrację nowych **klientów** i czy okno jeszcze trwa. |
+| Brak kanałów na liście | Czy klient się zarejestrował i czy do Access ID przypisano właściwą lokalizację. Sprawdź dziennik HA: `custom_components.supla_access_id.client`. |
+| Brama ma nieznany stan i nie reaguje | Sprawdź główny kontaktron. Bez wiarygodnego stanu integracja nie wysyła poleceń ruchu. |
 
 ## Test lokalny
 
