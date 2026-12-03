@@ -9,7 +9,7 @@ from uuid import uuid4
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlowWithReload
-from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT
+from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PASSWORD, CONF_PORT
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     SelectSelector,
@@ -26,6 +26,7 @@ _PASSWORD = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 _PASSWORD_SCHEMA = vol.Schema({vol.Required(CONF_PASSWORD): _PASSWORD})
 _SETTINGS = vol.Schema(
     {
+        vol.Optional(CONF_NAME): str,
         vol.Required(CONF_HOST): str,
         vol.Required(CONF_PORT, default=DEFAULT_PORT): vol.All(vol.Coerce(int), vol.Range(min=1, max=65535)),
         vol.Required(CONF_ACCESS_ID): vol.All(vol.Coerce(int), vol.Range(min=1, max=2**31 - 1)),
@@ -59,9 +60,16 @@ class SuplaAccessIDFlow(ConfigFlow, domain=DOMAIN):
                 access_id = user_input[CONF_ACCESS_ID]
                 await self.async_set_unique_id(f"{host}:{user_input[CONF_PORT]}:{access_id}")
                 self._abort_if_unique_id_configured()
+                name = user_input.get(CONF_NAME, "").strip()
                 return self.async_create_entry(
-                    title=f"SUPLA ({host})",
-                    data={**user_input, CONF_HOST: host, CONF_GUID: uuid4().hex},
+                    title=name or f"SUPLA ({host})",
+                    data={
+                        CONF_HOST: host,
+                        CONF_PORT: user_input[CONF_PORT],
+                        CONF_ACCESS_ID: access_id,
+                        CONF_PASSWORD: user_input[CONF_PASSWORD],
+                        CONF_GUID: uuid4().hex,
+                    },
                 )
         hints = {key: value for key, value in (user_input or {}).items() if key != CONF_PASSWORD}
         return self.async_show_form(

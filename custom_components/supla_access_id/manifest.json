@@ -1,11 +1,13 @@
 {
   "domain": "supla_access_id",
   "name": "SUPLA Access ID",
-  "codeowners": [],
+  "categories": ["hubs_protocols"],
+  "codeowners": ["@Pelski"],
   "config_flow": true,
-  "documentation": "https://github.com/SUPLA/supla-core",
+  "documentation": "https://github.com/Pelski/ha-supla-access-id#readme",
   "iot_class": "cloud_push",
   "integration_type": "hub",
+  "issue_tracker": "https://github.com/Pelski/ha-supla-access-id/issues",
   "requirements": [],
   "version": "0.1.0"
 }

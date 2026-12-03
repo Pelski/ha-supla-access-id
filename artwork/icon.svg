@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>SUPLA Access ID integration icon</title>
+  <rect width="256" height="256" rx="54" fill="#10433D" />
+  <path d="M92 80 181 121 130 187Z" fill="none" stroke="#8CEDC8" stroke-width="9" stroke-linejoin="round" />
+  <circle cx="92" cy="80" r="31" fill="#F4FFF9" />
+  <path d="M92 68a8 8 0 0 0-5 14.2L85 93h14l-2-10.8A8 8 0 0 0 92 68Z" fill="#10433D" />
+  <circle cx="181" cy="121" r="16" fill="#10433D" stroke="#F4FFF9" stroke-width="8" />
+  <circle cx="130" cy="187" r="13" fill="#10433D" stroke="#8CEDC8" stroke-width="7" />
+</svg>

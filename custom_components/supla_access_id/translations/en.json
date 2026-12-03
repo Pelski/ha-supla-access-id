@@ -5,6 +5,7 @@
         "title": "Shared SUPLA access",
         "description": "Enter the credentials the owner gave you. Home Assistant saves its client identity and connects after you submit. Client registration must be temporarily enabled in SUPLA Cloud.",
         "data": {
+          "name": "Name (optional)",
           "host": "SUPLA server (e.g. svrX.supla.org)",
           "port": "TLS port",
           "access_id": "Access ID",

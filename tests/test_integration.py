@@ -279,11 +279,18 @@ async def test_two_access_ids_on_one_server_and_duplicate_rejection(hass, peer):
 
     first = (await add(settings))["result"]
     first_guid, first_allowed = await asyncio.wait_for(server.registrations.get(), 2)
-    second = (await add({**settings, "access_id": 43, "password": server.passwords[43]}))["result"]
+    second = (await add({
+        **settings, "access_id": 43, "password": server.passwords[43], "name": " Building B ",
+    }))["result"]
     second_guid, second_allowed = await asyncio.wait_for(server.registrations.get(), 2)
     assert first_allowed and second_allowed
     assert first_guid != second_guid
     assert len(server.writers) == 2
+    assert first.title == f"SUPLA ({settings['host']})"
+    assert second.title == "Building B"
+    assert await hass.config_entries.async_reload(second.entry_id)
+    assert await asyncio.wait_for(server.registrations.get(), 2) == (second_guid, True)
+    assert hass.config_entries.async_get_entry(second.entry_id).title == "Building B"
     duplicate = await add(settings)
     assert duplicate["reason"] == "already_configured"
     assert await hass.config_entries.async_unload(first.entry_id)

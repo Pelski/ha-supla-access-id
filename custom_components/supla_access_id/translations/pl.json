@@ -5,6 +5,7 @@
         "title": "Udostępniony dostęp SUPLA",
         "description": "Podaj dane otrzymane od właściciela. Home Assistant zapisze tożsamość klienta i spróbuje się połączyć po zapisaniu formularza. W SUPLA Cloud musi być chwilowo włączona rejestracja klientów.",
         "data": {
+          "name": "Nazwa (opcjonalna)",
           "host": "Serwer SUPLA (np. svrX.supla.org)",
           "port": "Port TLS",
           "access_id": "Identyfikator dostępu",
